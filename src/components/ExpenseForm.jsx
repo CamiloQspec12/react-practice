@@ -9,7 +9,7 @@ const initialForm = { type: '', value: '', category: '' }
 
 
 
-function ExpenseForm ( { onAdd } ) {
+function ExpenseForm ( { onAdd, categories } ) {
 
     const [ form, setForm ] = useState(initialForm) 
     const [ errors, setErrors] = useState({})
@@ -44,7 +44,7 @@ function ExpenseForm ( { onAdd } ) {
 
         if(!validate()) return
          
-        onAdd({ type: form.type, value: Number(form.value), category: form.category })
+        onAdd({ type: form.type, value: Number(form.value), category: Number(form.category) })
         setForm(initialForm)
     }
 
@@ -67,9 +67,9 @@ function ExpenseForm ( { onAdd } ) {
                 <div>
                 <select name="category" value={form.category} onChange={handleChange} >
                     <option value="">Selecciona una categoria</option>
-                    <option value="mercado">Mercado</option>
-                    <option value="gusto">Gusto</option>
-                    <option value="deuda">Deuda</option>
+                    { categories.map(e =>(
+                        <option key={e.id} value={e.id}>{e.name}</option>
+                    )) }
                 </select>
                 <span>{errors.category}</span>
             </div>
