@@ -39,12 +39,12 @@ function ExpenseForm ( { onAdd, categories } ) {
     }
 
 
-     function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
 
         if(!validate()) return
          
-        onAdd({ type: form.type, value: Number(form.value), category: Number(form.category) })
+      await onAdd({ type: form.type, value: Number(form.value), categoryId: Number(form.category) })
         setForm(initialForm)
     }
 

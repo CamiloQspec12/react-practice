@@ -55,13 +55,39 @@ function Expenses() {
     }
 
 
+    async function handleAction (newExpense){
+        try {
+
+
+            const token = localStorage.getItem('token')
+            const res = await fetch('https://expensescontrol-backend.onrender.com/api/expenses', {method: 'POST', headers: {'Content-Type' : 'application/json', Authorization: `Bearer ${token}`}, body: JSON.stringify(newExpense)} )
+
+            if(!res.ok){
+                if(res.status === 401){
+                    navigate('/login')
+                    localStorage.removeItem('token')
+                    return
+                }
+                throw new Error('Error al conectar con el servidor...')
+            } 
+            
+            setLoading(true)
+            await getData()
+            
+
+        } catch(e){
+            console.log(e.message)
+        }
+    }
+
+
 
 
 
     return (
         <>
 
-        <ExpenseForm categories={categories} />
+        <ExpenseForm categories={categories} onAdd={handleAction} />
 
         { loading ? <p>Cargando....</p> : error ? <p>{error}</p> : data.map( e => (
             <ExpenseCard key={e.id} itemId={e.id} type={e.type} value={e.value} category={e.category?.name} />
