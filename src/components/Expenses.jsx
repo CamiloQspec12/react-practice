@@ -57,8 +57,6 @@ function Expenses() {
 
     async function handleAction (newExpense){
         try {
-
-
             const token = localStorage.getItem('token')
             const res = await fetch('https://expensescontrol-backend.onrender.com/api/expenses', {method: 'POST', headers: {'Content-Type' : 'application/json', Authorization: `Bearer ${token}`}, body: JSON.stringify(newExpense)} )
 
@@ -73,14 +71,13 @@ function Expenses() {
             
             setLoading(true)
             await getData()
-            
+            return true 
 
         } catch(e){
             console.log(e.message)
+            return false
         }
     }
-
-
 
 
 

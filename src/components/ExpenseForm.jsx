@@ -44,8 +44,11 @@ function ExpenseForm ( { onAdd, categories } ) {
 
         if(!validate()) return
          
-      await onAdd({ type: form.type, value: Number(form.value), categoryId: Number(form.category) })
+      const ok = await onAdd({ type: form.type, value: Number(form.value), categoryId: Number(form.category) })
+      if(ok){
         setForm(initialForm)
+
+      }
     }
 
     function handleChange(e){
